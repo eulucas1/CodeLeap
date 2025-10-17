@@ -1,0 +1,38 @@
+{% extends "rest_framework/base.html" %}
+{% block content %}
+<div class="container">
+  <div class="page-header"><h1>Register</h1></div>
+  <div class="row">
+    <div class="col-sm-6 col-sm-offset-3">
+      <form action="{% url 'register-ui' %}" method="post" class="form-horizontal">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="control-label">Username</label>
+          <input name="username" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label class="control-label">Password</label>
+          <input name="password" type="password" class="form-control" required />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-success" type="submit">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <hr aria-label="divider" />
+  <div class="page-header"><h2>Login</h2></div>
+  <div class="row">
+    <div class="col-sm-6 col-sm-offset-3">
+      <form action="{% url 'rest_framework:login' %}" method="post" class="form-horizontal">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="/careers/">
+        {{ form.as_p }}
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

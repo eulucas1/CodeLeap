@@ -1,0 +1,33 @@
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = "\.pyi?$"
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+combine_as_imports = true
+known_first_party = ["codeleap_backend","posts","accounts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E","F","I","UP","B","C4","SIM","W","N","D"]
+ignore = ["D100","D101","D102","D103","D104","D105","D106","D107"]  # docstrings opcionais
+exclude = ["migrations"]
+
+[tool.ruff.format]
+quote-style = "double"

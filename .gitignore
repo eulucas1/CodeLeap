@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.bak
+*.tmp
+
+# Ambientes virtuais (genérico)
+.venv*/
+.venv311/
+venv*/
+env*/
+.python-version
+.Python
+.direnv/
+.envrc
+
+# Dependências / build
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Django
+# Banco local + journal
+*.sqlite3
+*.sqlite3-journal
+
+# Arquivos de mídia e estáticos gerados
+media/
+mediafiles/
+staticfiles/   # (collectstatic no Heroku)
+
+# Testes / Coverage / Linters
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.tox/
+.nox/
+.pytype/
+.pyre/
+.ruff_cache/
+.mypy_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env (segredos) — mantenha o exemplo versionado
+.env
+.env.*
+!.env.example
